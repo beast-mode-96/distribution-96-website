@@ -1,11 +1,57 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>96 Distribution — Distributed Authentication Vault</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>96 Distribution — Distributed Authentication Vault</title>
+<meta name="description" content="96 Distribution splits authentication into three independent approvals: company, user device and MSR 4096. No single breach opens an account.">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>96 Distribution</h1>
-<p>Distributed Authentication Vault of MSR 4096. Authentication requires
-three independent approvals: company, user device and MSR 4096. Recovery
-uses two of three approvals. Company data stays with the company.</p>
-<p>Status: design locked, implementation in progress.</p>
+<header class="nav">
+  <a class="brand" href="index.html">96 Distribution</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#recovery">Recovery</a>
+    <a href="#company">For companies</a>
+    <a href="#status">Status</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>No single breach opens an account.</h1>
+    <p>96 Distribution is the Distributed Authentication Vault of the 96 Security Ecosystem. Authentication needs three independent approvals — the company, the user's device with live fingerprint, and MSR 4096. All three, every time.</p>
+    <a class="cta" href="#how">See how it works</a>
+  </section>
+  <section id="how">
+    <h2>Three approvals, one account</h2>
+    <div class="grid">
+      <article><h3>1. The company</h3><p>The company keeps its own customer data and signs the login challenge under its own policy.</p></article>
+      <article><h3>2. The user device</h3><p>The user's trusted device approves with a live fingerprint. The device key never leaves the device.</p></article>
+      <article><h3>3. MSR 4096</h3><p>MSR adds its independent approval after its own policy checks. MSR never receives company passwords or customer databases.</p></article>
+    </div>
+    <p>Each party signs the same short-lived challenge independently. If any approval is missing, expired or wrong, access is refused. An old approval cannot be replayed.</p>
+  </section>
+  <section id="recovery">
+    <h2>Recovery stays easier than attack</h2>
+    <p>Normal authentication stays strict at three of three. Recovery is deliberately kept at two of three independent approvals, as a separate, visible process that ends with fresh keys and old credentials revoked. Recovery never silently bypasses normal authentication.</p>
+  </section>
+  <section id="company">
+    <h2>Built for companies</h2>
+    <ul>
+      <li>Your customer data stays on your systems.</li>
+      <li>A leaked password or a hacked server alone cannot open accounts.</li>
+      <li>Key rotation and revocation are part of the design from day one.</li>
+      <li>Post-quantum signature standards are planned alongside today's established cryptography.</li>
+    </ul>
+  </section>
+  <section id="status">
+    <h2>Status</h2>
+    <p>Design locked. Three-party signing prototype built and tested. Company pilot integration, formal specification and independent review are in progress. This page describes the design honestly — it is not a claim that the company product is live today.</p>
+  </section>
+</main>
+<footer>
+  <p>96 Distribution · Part of the 96 Security Ecosystem · Powered by MSR 4096</p>
+</footer>
 </body>
 </html>
