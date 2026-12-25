@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { evaluateAuthentication, evaluateRecovery, ChallengeGuard } from "./policy.mjs";
+let n=0; const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+eq(evaluateAuthentication({company:true,user:true,msr:true}).granted,true);
+eq(evaluateAuthentication({company:true,user:true}).missing,["msr"]);
+eq(evaluateAuthentication({}).validCount,0);
+eq(evaluateRecovery({company:true,msr:true}).granted,true);
+eq(evaluateRecovery({user:true}).granted,false);
+const g=new ChallengeGuard(), now=1000;
+eq(g.check({nonce:"a",audience:"app",expiresAt:2000},{expectedAudience:"app",now}).ok,true);
+eq(g.check({nonce:"a",audience:"app",expiresAt:2000},{expectedAudience:"app",now}).reason,"replay");
+eq(g.check({nonce:"b",audience:"other",expiresAt:2000},{expectedAudience:"app",now}).reason,"audience_mismatch");
+eq(g.check({nonce:"c",audience:"app",expiresAt:999},{expectedAudience:"app",now}).reason,"expired");
+console.log(`policy.test.mjs ${n}/${n} pass`);
