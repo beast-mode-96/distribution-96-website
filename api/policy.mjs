@@ -1,14 +1,14 @@
-// 96 Distribution public API: client-side policy checks only.
+// 96 Distribution public API: client-side quorum illustrations only. Never an actual grant.
 // No keys, shares or customer data pass through this module; the private
 // custodian verifies real signatures server-side. Prototype, not production.
 export const PARTIES = ["company", "user", "msr"];
 export function evaluateAuthentication(signatures = {}) {
   const valid = PARTIES.filter((p) => signatures[p] === true);
-  return { granted: valid.length === 3, validCount: valid.length, required: 3, missing: PARTIES.filter((p) => signatures[p] !== true) };
+  return { granted: false, wouldMeetQuorum: valid.length === 3, productionReady: false, validCount: valid.length, required: 3, missing: PARTIES.filter((p) => signatures[p] !== true) };
 }
 export function evaluateRecovery(approvals = {}) {
   const valid = PARTIES.filter((p) => approvals[p] === true);
-  return { granted: valid.length >= 2, validCount: valid.length, required: 2 };
+  return { granted: false, wouldMeetQuorum: valid.length >= 2, productionReady: false, validCount: valid.length, required: 2 };
 }
 export class ChallengeGuard {
   #seen = new Set();
