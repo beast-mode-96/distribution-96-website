@@ -80,3 +80,13 @@ console.log(await client.selfCheck());
 
 Customer-facing words stay clean: "One 96 login for every app.",
 "Confirm it is you", "That did not confirm. Nothing was changed."
+
+## Read-only recovery status
+`readRecoveryStatus(reference)` from `recovery-status.mjs` checks the
+official MSR recovery status endpoint for an opaque reference. It validates
+the exact response identity, threshold, notice and waiting state. It stores
+nothing, never makes a mutation and never grants access. The website
+contains a corresponding status form; service configuration and CORS,
+real device authentication and provider notice delivery remain external
+gates. The public policy helper only illustrates quorum: even a complete
+set of local booleans returns `granted: false`.

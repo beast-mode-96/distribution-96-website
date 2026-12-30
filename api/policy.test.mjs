@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { evaluateAuthentication, evaluateRecovery, ChallengeGuard } from "./policy.mjs";
 let n=0; const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
-eq(evaluateAuthentication({company:true,user:true,msr:true}).granted,true);
+eq(evaluateAuthentication({company:true,user:true,msr:true}).granted,false);
+eq(evaluateAuthentication({company:true,user:true,msr:true}).wouldMeetQuorum,true);
 eq(evaluateAuthentication({company:true,user:true}).missing,["msr"]);
 eq(evaluateAuthentication({}).validCount,0);
-eq(evaluateRecovery({company:true,msr:true}).granted,true);
+eq(evaluateRecovery({company:true,msr:true}).granted,false);
+eq(evaluateRecovery({company:true,msr:true}).wouldMeetQuorum,true);
 eq(evaluateRecovery({user:true}).granted,false);
 const g=new ChallengeGuard(), now=1000;
 eq(g.check({nonce:"a",audience:"app",expiresAt:2000},{expectedAudience:"app",now}).ok,true);
