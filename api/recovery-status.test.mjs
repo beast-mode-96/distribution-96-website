@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import {readRecoveryStatus} from "./recovery-status.mjs";
 const id="0123456789abcdef0123456789abcdef";
 const valid={ok:true,id,status:"pending",approvals:2,threshold:2,noticesQueued:2,noticesDelivered:2,noticeDelivery:"awaiting-required-receipts",eligibleAt:null,waitingComplete:false,vetoed:false,soloRecovery:false,productionReady:false};
+test("rejects impossible calendar dates in recovery-status eligibleAt", async () => {
+  const invalid = { ...valid, noticeDelivery: "required-receipts-confirmed", eligibleAt: "2026-02-30T00:00:00.000Z" };
+  await assert.rejects(readRecoveryStatus(id, { fetchImpl: () => response(invalid) }), /Recovery status mismatch/);
+});
 const response=(r,status=200)=>new Response(JSON.stringify(r),{status,headers:{"content-type":"application/json"}});
 test("status binds exact opaque ID and cannot return a grant or arbitrary response fields",async()=>{
   const s=await readRecoveryStatus(id,{fetchImpl:async(url,o)=>{
