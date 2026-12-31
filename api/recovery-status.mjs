@@ -23,7 +23,7 @@ export async function readRecoveryStatus(reference,{fetchImpl=(...a)=>fetch(...a
     r.soloRecovery!==false||r.productionReady!==false)throw Error("Recovery status mismatch");
   const date=r.eligibleAt;
   if(r.noticeDelivery==="awaiting-required-receipts"?(date!==null||r.waitingComplete):
-    (typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(date)||!Number.isFinite(Date.parse(date))))throw Error("Recovery status mismatch");
+    (typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(Date.parse(date)).toISOString()!==date))throw Error("Recovery status mismatch");
   return Object.freeze({status:r.status,approvals:r.approvals,threshold:2,noticesQueued:r.noticesQueued,
     noticesDelivered:r.noticesDelivered,noticeDelivery:r.noticeDelivery,eligibleAt:date,waitingComplete:r.waitingComplete,
     vetoed:r.vetoed,granted:false,productionReady:false});
